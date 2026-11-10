@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link rel="icon" href="./images/favicon.png" />
+    <link rel="stylesheet" href="./css/bootstrap.css" />
+    <link rel="stylesheet" href="./css/fa.all.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar fixed-top md:navbar-expand bg-1 ih-bg-white-60 row border border-1 ih-border-gray-100 backdrop-blur-20">
+        <div class="lg:container col-11 md:col-10 m-auto">
+          <a class="navbar-brand" href="#">
+            <div class="d-flex align-items-center">
+              <div class="ih-gradient ih-180-deg from-violet-600 to-indigo-600 ih-square ih-w-h-4 ih-w-h-lg-5 d-flex align-items-center justify-content-center rounded ih-b-r-2 me-4">
+                <i class="fa-solid fa-contact-book fs-lg ih-text-white"></i>
+              </div>
+              <div>
+                <h3 class="fs-lg fw-bold mb-0">Contact<span class="ih-text-violet-600">Hub</span></h3>
+                <p class="ih-fs-9 ih-text-gray-500 mb-0 d-none md:d-block">Smart Contact Manager</p>
+              </div>
+            </div>
+          </a>
+          <button class="border-0 rounded ih-b-r-2 ih-gradient from-violet-600 to-indigo-600 ih-90-deg px-5 py-3 fw-semibold ih-text-white fs-sm md:d-none ms-auto me-4" type="button" id="addContactBtnSm">+ Add</button>
+          <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+            <div class="drawer-header">
+              <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            </div>
+            <div class="drawer-body mb-2 md:mb-0 ms-auto">
+              <ul class="nav navbar-nav me-auto">
+                <li class="nav-item me-3">
+                  <button class="border-0 rounded ih-b-r-2 ih-gradient from-violet-600 to-indigo-600 ih-90-deg px-5 py-3 fw-semibold ih-text-white fs-sm ih-hover-up-5 ih-transition-200 hover-shadow-down-violet-200" id="addContactBtnXl">+ Add Contact</button>
+                </li>
+                <li class="nav-item ih-text-gray-500 ih-hover-text-gray-700 rounded-5 ih-hover-gray-100 ih-square ih-w-h-4 d-flex align-items-center justify-content-center ih-hover-pointer me-3">
+                  <i class="fa-solid fa-bell"></i>
+                </li>
+                <li class="nav-item ih-text-gray-500 ih-hover-text-gray-700 rounded-5 ih-hover-gray-100 ih-square ih-w-h-4 d-flex align-items-center justify-content-center ih-hover-pointer me-3">
+                  <i class="fa-solid fa-gear"></i>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+          <div class="nav-item ih-text-gray-500 ih-hover-text-gray-700 rounded-5 ih-hover-gray-100 ih-square ih-w-h-4 d-flex align-items-center justify-content-center overflow-hidden">
+            <img class="w-100" src="./images/avatar-1.jpg" alt="" />
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="pb-7" id="homePage">
+      <div class="row mx-0">
+        <div class="col-12 md:col-10 m-auto">
+          <div class="row mt-4 mx-0">
+            <div class="md:col-4 col-6 p-3">
+              <div class="d-flex shadow-full-gray-200 ih-b-r-3 rounded p-5 align-items-center ih-bg-white ih-transition-200 hover-shadow-down-gray-300">
+                <div class="ih-square ih-w-h-5 ih-b-r-2 d-flex justify-content-center align-items-center ih-gradient from-blue-500 to-blue-600 ih-180-deg ih-text-white shadow-down-blue-100 rounded me-4">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                  <h4 class="ih-text-gray-600 fs-md mb-0">Total</h4>
+                  <span class="fs-xl fw-bold" id="contactCounter"></span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-4 col-6 p-3">
+              <div class="d-flex shadow-full-gray-200 ih-b-r-3 rounded p-5 align-items-center ih-bg-white ih-transition-200 hover-shadow-down-gray-300">
+                <div class="ih-square ih-w-h-5 ih-b-r-2 d-flex justify-content-center align-items-center ih-gradient from-amber-400 to-orange-500 ih-90-deg ih-text-white shadow-down-amber-100 rounded me-4">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                  <h4 class="ih-text-gray-600 fs-md mb-0">Favorites</h4>
+                  <span class="fs-xl fw-bold" id="favoriteCounter"></span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-4 col-12 p-3">
+              <div class="d-flex shadow-full-gray-200 ih-b-r-3 rounded p-5 align-items-center ih-bg-white ih-transition-200 hover-shadow-down-gray-300">
+                <div class="ih-square ih-w-h-5 ih-b-r-2 d-flex justify-content-center align-items-center ih-gradient from-rose-500 to-red-600 ih-180-deg ih-text-white shadow-down-rose-100 rounded me-4 flex-shrink-0">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>
+                  <h4 class="ih-text-gray-600 fs-md mb-0">Emergency</h4>
+                  <span class="fs-xl fw-bold" id="emergencyCounter"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="row mx-0">
+              <div class="xl:col-8">
+                <div>
+                  <div class="mt-5">
+                    <h2 class="fw-bolder fs-xl">All Contacts</h2>
+                    <p class="ih-text-gray-500 fs-md">
+                      Manage and organize your
+                      <span id="totalContacts"></span> contacts
+                    </p>
+                  </div>
+                  <div class="position-relative">
+                    <i class="fa-solid fa-search ih-text-gray-400 position-absolute top-50 translate-middle-y ms-5"></i>
+                    <input class="w-100 p-4 rounded border border-2 ih-border-gray-300 ih-b-r-3 ih-text-gray-600 fw-medium ih-bg-white" placeholder="Search by name, phone, or email" type="search" name="searchBar" id="searchBar" />
+                  </div>
+                  <div class="row mt-5 justify-content-around flex-grow-0" id="contactWrapper">
+                    <!-- <div id="noContactFound" class="d-flex flex-column align-items-center gap-4 my-10">
+                      <div class="ih-square ih-w-h-8 d-flex justify-content-center align-items-center ih-bg-gray-100 ih-text-gray-400 rounded ih-b-r-2"><i class="fa-solid fa-contact-book fs-2xl"></i></div>
+                      <h4 class="mb-0 ih-text-gray-500 fs-lg">No contacts found</h4>
+                      <p class="ih-text-gray-400 fs-sm fw-medium">Click "Add Contact" to get started</p>
+                    </div> -->
+                    <!-- <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-regular fa-star fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-regular fa-heart fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-yellow-50 ih-hover-yellow-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-solid fa-star ih-text-yellow-400 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-rose-50 ih-hover-rose-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-solid fa-heart-pulse ih-text-rose-500 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-regular fa-star fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-regular fa-heart fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-yellow-50 ih-hover-yellow-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-solid fa-star ih-text-yellow-400 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-rose-50 ih-hover-rose-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-solid fa-heart-pulse ih-text-rose-500 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-regular fa-star fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-regular fa-heart fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-yellow-50 ih-hover-yellow-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-solid fa-star ih-text-yellow-400 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-rose-50 ih-hover-rose-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-solid fa-heart-pulse ih-text-rose-500 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-regular fa-star fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-regular fa-heart fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-yellow-50 ih-hover-yellow-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-solid fa-star ih-text-yellow-400 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-rose-50 ih-hover-rose-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-solid fa-heart-pulse ih-text-rose-500 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center d-none" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-regular fa-star fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-gray-50 ih-hover-gray-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-regular fa-heart fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-5 col-12 me-auto md:col-6">
+                      <div class="shadow-full-gray-300 hover-shadow-down-gray-400 ih-transition-200 rounded ih-b-r-3 mt-4 ih-bg-white overflow-hidden">
+                        <div class="row p-5">
+                          <div class="col-12 d-flex mb-4">
+                            <div class="ih-square ih-w-h-6 ih-b-r-2 d-flex justify-content-center align-items-center rounded me-4 position-relative">
+                              <img class="w-100 ih-b-r-2 rounded" src="./images/avatar-1.jpg" alt="islam" />
+                              <div class="position-absolute ih-bg-yellow-400 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarFavorite">
+                                <i class="fa-solid fa-star ih-text-white"></i>
+                              </div>
+                              <div class="position-absolute ih-bg-red-500 rounded-circle border border-2 ih-border-white d-flex align-items-center justify-content-center" id="avatarEmergency">
+                                <i class="fa-solid fa-heart-pulse ih-text-white"></i>
+                              </div>
+                            </div>
+                            <div class="d-flex flex-column">
+                              <h4 class="mb-1 fs-lg fw-semibold">Islam</h4>
+                              <div class="d-flex align-items-center">
+                                <div class="me-2 ih-square ih-w-h-2 ih-bg-blue-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                  <i class="fa-solid fa-phone fs-xs ih-text-blue-600"></i>
+                                </div>
+                                <p class="ih-text-gray-500 fs-sm fw-medium m-0">01234567890</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 d-flex flex-column">
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-violet-100 d-flex align-items-center justify-content-center rounded ih-b-r-1 ih-text-violet-600">
+                                <i class="fa-solid fa-envelope fs-xs"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">islam@email.com</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                              <div class="me-3 ih-square ih-w-h-2 ih-bg-emerald-100 d-flex align-items-center justify-content-center rounded ih-b-r-1">
+                                <i class="fa-solid fa-location-dot fs-xs ih-text-emerald-500"></i>
+                              </div>
+                              <p class="ih-text-gray-500 fs-sm fw-medium m-0">october</p>
+                            </div>
+                            <div class="d-flex">
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-yellow-100 fs-xs fw-semibold me-3 family-group">Family</div>
+                              <div class="px-4 py-1 rounded ih-b-r-1 ih-bg-rose-50 ih-text-rose-600 fs-xs fw-semibold me-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                Emergency
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between ih-bg-gray-50 border-top ih-border-gray-100 px-5 py-3">
+                          <div class="d-flex gap-2">
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-green-100 ih-text-green-600 ih-hover-green-200 ih-hover-pointer border-0">
+                              <i class="fa-solid fa-phone fs-md"></i>
+                            </button>
+                            <button class="ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-bg-violet-100 ih-text-violet-600 ih-hover-violet-200 ih-hover-pointer ih-hover-text-amber-400 border-0">
+                              <i class="fa-solid fa-envelope fs-md"></i>
+                            </button>
+                          </div>
+                          <div class="d-flex">
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-yellow-50 ih-hover-yellow-100 ih-hover-text-amber-400 ih-transition-200 me-1">
+                              <i class="fa-solid fa-star ih-text-yellow-400 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center justify-content-center ih-text-gray-400 ih-bg-rose-50 ih-hover-rose-100 ih-hover-text-rose-500 ih-transition-200 me-1">
+                              <i class="fa-solid fa-heart-pulse ih-text-rose-500 fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-indigo-50 ih-hover-text-indigo-600 justify-content-center ih-transition-200 me-1">
+                              <i class="fa-solid fa-pencil fs-md"></i>
+                            </button>
+                            <button class="border-0 ih-square ih-w-h-4 rounded ih-b-r-2 d-flex align-items-center ih-bg-gray-50 ih-text-gray-500 ih-hover-rose-50 ih-hover-text-rose-600 justify-content-center ih-transition-200">
+                              <i class="fa-solid fa-trash fs-md"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+              <div class="xl:col-4 col-12 px-5">
+                <div class="position-sticky ih-top-100">
+                  <div class="ih-bg-white rounded ih-b-r-3 shadow-full-gray-300 overflow-hidden my-5">
+                    <div class="ih-gradient from-amber-50 to-orange-50 ih-90-deg p-5 d-flex">
+                      <div class="ih-square ih-w-h-4 rounded ih-b-r-2 ih-gradient from-amber-400 to-orange-500 ih-90-deg ih-text-white d-flex justify-content-center align-items-center flex-shrink-0 me-3">
+                        <i class="fa-solid fa-star"></i>
+                      </div>
+                      <div>
+                        <h4 class="fs-md fw-bold mb-0 ih-text-gray-900">Favorites</h4>
+                        <p class="fs-xs ih-text-gray-500 mb-0">Quick access to starred contacts</p>
+                      </div>
+                    </div>
+                    <div class="p-5 d-flex flex-column gap-4 ih-max-vh-32 overflow-auto scrollbar-hidden" id="favoritesWrapper">
+                      <!-- <p class="ih-text-gray-400 fs-sm">No favorites yet</p> -->
+                      <!-- <div class="d-flex align-items-center ih-bg-gray-50 ih-hover-amber-50 px-4 py-3 rounded ih-b-r-2">
+                        <div class="ih-square ih-b-r-2 ih-w-h-5 me-3 rounded overflow-hidden">
+                          <img class="w-100" src="./images/avatar-1.jpg" alt="" />
+                        </div>
+                        <div>
+                          <h5 class="mb-0 fs-md fw-semibold ih-text-gray-900">islam</h5>
+                          <p class="mb-0 fs-xs ih-text-gray-500">01234567890</p>
+                        </div>
+                        <div class="ms-auto ih-square ih-w-h-4 d-flex align-items-center justify-content-center rounded ih-bg-emerald-100 ih-hover-emerald-600 ih-text-emerald-600 ih-hover-text-white ih-transition-200 ih-hover-pointer">
+                          <i class="fa-solid fa-phone"></i>
+                        </div>
+                      </div> -->
+                    </div>
+                  </div>
+                  <div class="ih-bg-white rounded ih-b-r-3 shadow-full-gray-300 overflow-hidden my-5">
+                    <div class="ih-gradient from-rose-50 to-red-50 ih-90-deg p-5 d-flex">
+                      <div class="ih-square ih-w-h-4 rounded ih-b-r-2 ih-gradient from-rose-500 to-red-600 ih-90-deg ih-text-white d-flex justify-content-center align-items-center flex-shrink-0 me-3">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                      </div>
+                      <div>
+                        <h4 class="fs-md fw-bold mb-0 ih-text-gray-900">Emergency</h4>
+                        <p class="fs-xs ih-text-gray-500 mb-0">Important contacts for urgent calls</p>
+                      </div>
+                    </div>
+                    <div class="p-5 d-flex flex-column gap-4 ih-max-vh-32 overflow-auto scrollbar-hidden" id="emergencyWrapper">
+                      <!-- <p class="ih-text-gray-400 fs-sm">No emergency contacts</p> -->
+                      <!-- <div class="d-flex align-items-center ih-bg-gray-50 ih-hover-rose-50 px-4 py-3 rounded ih-b-r-2">
+                        <div class="ih-square ih-b-r-2 ih-w-h-5 me-3 rounded overflow-hidden">
+                          <img class="w-100" src="./images/avatar-1.jpg" alt="" />
+                        </div>
+                        <div>
+                          <h5 class="mb-0 fs-md fw-semibold ih-text-gray-900">islam</h5>
+                          <p class="mb-0 fs-xs ih-text-gray-500">01234567890</p>
+                        </div>
+                        <div class="ms-auto ih-square ih-w-h-4 d-flex align-items-center justify-content-center rounded ih-bg-rose-100 ih-hover-rose-600 ih-text-ros-600 ih-hover-text-white ih-text-rose-500 ih-transition-200 ih-hover-pointer">
+                          <i class="fa-solid fa-phone"></i>
+                        </div>
+                      </div> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="d-none" id="addContactModal">
+      <div class="backdrop-blur-4 position-fixed top-0 start-0 end-0 bottom-0 z-1058 bg-gray-900-60"></div>
+      <div class="addContactFormContainer scrollbar-hidden" id="modalContainer">
+        <div>
+          <div class="d-flex align-items-center justify-content-between py-5 px-7 border-bottom border-1 ih-border-gray-100 sticky-top ih-bg-white">
+            <h3 class="fs-lg fw-bold mb-0">Add New Contact</h3>
+            <button class="fa-solid fa-xmark ih-text-gray-400 ih-hover-text-gray-600 ih-w-h-4 ih-square border-0 ih-b-r-2 rounded ih-bg-white ih-hover-gray-100 ih-transition-200" id="AddContactCloseBtn"></button>
+          </div>
+          <div class="py-5 px-8">
+            <form action="" id="addContactForm">
+              <!-- Avatar Upload -->
+              <div class="d-flex flex-column align-items-center gap-5 mt-6">
+                <div class="ih-square ih-w-h-10 rounded-circle ih-gradient from-blue-400 to-blue-600 ih-180-deg ih-text-white d-flex align-items-center justify-content-center fs-2xl overflow-hidden" id="avatarWrapper">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                  <label class="ih-bg-gray-100 px-5 py-3 ih-text-gray-700 ih-hover-pointer ih-hover-gray-200 ih-transition-200 rounded fs-sm" for="contactImageInput"><i class="fa-solid fa-camera ih-text-gray-500"></i> Choose Photo</label>
+                  <input hidden type="file" id="contactImageInput" />
+                  <button type="button" class="ih-bg-red-500 p-3 ih-text-white ih-hover-pointer ih-hover-red-600 ms-2 ih-transition-200 rounded fs-sm border-0 d-none text-center" id="removeAvatarBtn"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+              <!-- Name -->
+              <div class="mt-7 mb-5">
+                <label for="contactNameInput" class="mb-3 fs-md fw-medium">Full Name <span class="ih-text-red-500">*</span></label>
+                <input class="formInput" type="text" name="contactNameInput" id="contactNameInput" placeholder="Enter full Name" />
+                <p class="ih-text-red-500 fs-xs mb-0 mt-1 me-2 d-none" id="nameValidationIndicator">Name should contain only letters and spaces (2-50 characters)</p>
+              </div>
+              <!-- Phone -->
+              <div class="mb-5">
+                <label for="contactPhoneInput" class="mb-3 fs-md fw-medium">Phone Number <span class="ih-text-red-500">*</span></label>
+                <input class="formInput" type="text" name="contactPhoneInput" id="contactPhoneInput" placeholder="e.g.:01234567890" />
+                <p class="ih-text-red-500 fs-xs mb-0 mt-1 me-2 d-none" id="phoneValidationIndicator">Please enter a valid Egyptian phone number</p>
+              </div>
+              <!-- Email -->
+              <div class="mb-5">
+                <label for="contactEmailInput" class="mb-3 fs-md fw-medium">Email Address</label>
+                <input class="formInput" type="text" name="contactEmailInput" id="contactEmailInput" placeholder="name@example.com" />
+                <p class="ih-text-red-500 fs-xs mb-0 mt-1 me-2 d-none" id="emailValidationIndicator">Please enter a valid email address</p>
+              </div>
+              <!-- Address -->
+              <div class="mb-5">
+                <label for="contactAddressInput" class="mb-3 fs-md fw-medium">Address</label>
+                <input class="formInput" type="text" name="contactAddressInput" id="contactAddressInput" placeholder="Enter Address" />
+              </div>
+              <!-- Group -->
+              <div class="mb-5">
+                <label for="contactGroupInput" class="mb-3 fs-md fw-medium">Group</label>
+                <select class="formInput" name="contactGroupInput" id="contactGroupInput">
+                  <option selected value="">Select a Group</option>
+                  <option value="Family">Family</option>
+                  <option value="Friends">Friends</option>
+                  <option value="Work">Work</option>
+                  <option value="School">School</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <!-- Notes -->
+              <div class="mb-5">
+                <label for="contactNotesInput" class="mb-3 fs-md fw-medium">Notes</label>
+                <textarea class="formInput" name="contactNotesInput" id="contactNotesInput" placeholder="Add notes about this Contact"></textarea>
+              </div>
+              <!-- Checkboxes -->
+              <div class="mb-5 d-flex gap-5">
+                <div class="d-flex align-items-center gap-1">
+                  <input type="checkbox" name="contactFavoriteInput" id="contactFavoriteInput" class="" />
+                  <label for="contactFavoriteInput" class="fs-md"><i class="fa-solid fa-star ih-text-yellow-400 me-2"></i>Favorite</label>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                  <input type="checkbox" name="contactEmergencyInput" id="contactEmergencyInput" class="" />
+                  <label for="contactEmergencyInput" class="fs-md"><i class="fa-solid fa-heart-pulse ih-text-rose-500 me-2"></i>Emergency</label>
+                </div>
+              </div>
+              <!-- Form Actions -->
+              <div class="d-flex flex-column-reverse md:flex-row py-3">
+                <div class="md:w-50 w-100 md:pe-3 mb-4">
+                  <button type="button" class="w-100 py-4 px-5 rounded ih-b-r-2 ih-bg-gray-100 ih-hover-gray-200 ih-text-gray-700 border-0 fs-md fw-semibold ih-transition-200" id="cancelBtn">Cancel</button>
+                </div>
+                <div class="md:w-50 w-100 md:ps-3 mb-4" id="modalConfirmBtnWrapper">
+                  <button type="button" class="w-100 py-4 rounded ih-b-r-2 border-0 fs-md fw-semibold ih-transition-200 ih-gradient from-violet-600 to-indigo-600 ih-90-deg ih-text-white hover-shadow-down-violet-200 text-nowrap d-none" id="addContactBtn"><i class="fa-solid fa-check me-1"></i>Add Contact</button>
+                  <button type="button" class="w-100 py-4 rounded ih-b-r-2 border-0 fs-md fw-semibold ih-transition-200 ih-gradient from-violet-600 to-indigo-600 ih-90-deg ih-text-white hover-shadow-down-violet-200 text-nowrap d-none" id="updateContactBtn"><i class="fa-solid fa-check me-1"></i>Update Contact</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="./js/bootstrap.bundle.js"></script>
+    <script type="module" src="./js/index.js"></script>
+  </body>
+</html>
